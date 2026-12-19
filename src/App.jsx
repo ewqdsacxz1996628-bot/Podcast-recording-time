@@ -966,36 +966,34 @@ export default function App() {
             {/* 活動標題與總說明卡片 */}
             <section className="bg-white rounded-2xl border border-[#E8DCD0] p-6 sm:p-8 shadow-[0_4px_20px_rgb(92,67,50,0.04)]">
               <div className="space-y-2.5 max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4ECE3] text-[#6B4E3B] border border-[#E6D7C8]">
-                    <Clock className="w-3.5 h-3.5 text-amber-700" />
-                    線上即時名額預約
-                  </span>
-                  {maxSlotsPerUser !== null && (
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
-                        hasReachedUserLimit
-                          ? 'bg-rose-50/90 text-rose-700 border-rose-200/80'
-                          : 'bg-amber-50/90 text-amber-900 border-amber-200/90'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      每人限選 {maxSlotsPerUser} 個時段（已選 {myBookedCount}/{maxSlotsPerUser}）
-                    </span>
-                  )}
-                  {data.deadline && !isBookingClosed && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4ECE3] text-[#6B4E3B] border border-[#E6D7C8]">
-                      <Clock className="w-3.5 h-3.5 text-amber-700" />
-                      截止時間：{formattedDeadline}
-                    </span>
-                  )}
-                  {isBookingClosed && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-                      <Lock className="w-3.5 h-3.5" />
-                      已鎖定／截止報名
-                    </span>
-                  )}
-                </div>
+                {(maxSlotsPerUser !== null || (data.deadline && !isBookingClosed) || isBookingClosed) && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {maxSlotsPerUser !== null && (
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
+                          hasReachedUserLimit
+                            ? 'bg-rose-50/90 text-rose-700 border-rose-200/80'
+                            : 'bg-amber-50/90 text-amber-900 border-amber-200/90'
+                        }`}
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        每人限選 {maxSlotsPerUser} 個時段（已選 {myBookedCount}/{maxSlotsPerUser}）
+                      </span>
+                    )}
+                    {data.deadline && !isBookingClosed && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F4ECE3] text-[#6B4E3B] border border-[#E6D7C8]">
+                        <Clock className="w-3.5 h-3.5 text-amber-700" />
+                        截止時間：{formattedDeadline}
+                      </span>
+                    )}
+                    {isBookingClosed && (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                        <Lock className="w-3.5 h-3.5" />
+                        已鎖定／截止報名
+                      </span>
+                    )}
+                  </div>
+                )}
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#3E2F26] tracking-tight">
                   {data.eventTitle}
                 </h2>
