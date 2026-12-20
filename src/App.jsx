@@ -43,7 +43,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const DOC_REF = doc(db, 'bookingData', 'main');
+const DOC_REF = doc(db, 'bookings', 'main_event')
 
 // 預設儲存鍵值（僅暱稱存於瀏覽器）
 const USER_NAME_KEY = 'rallly_plus_user_name_v1';
